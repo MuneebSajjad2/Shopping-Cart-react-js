@@ -5,16 +5,13 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useContext } from "react";
 import ProductContext from "../context/productContext";
+import PriceFilter from "../components/PriceFilter";
 
 
 const ProductList = () => {
   const [searchProducts, setSearchProducts] = useState("");
   const [categorisedProducts, setCategorisedProducts] = useState("");
-
-  const productData = useContext(ProductContext)
-    
-    
-  
+   const { productData, addToCart } = useContext(ProductContext);
 
   const onChangeSearch = (e) => {
     setSearchProducts(e);
@@ -34,13 +31,17 @@ const ProductList = () => {
     <>
       <SearchFilter onChangeSearch={onChangeSearch} />
       <CategoryFilter onClickCategory={onClickCategory} />
+      <PriceFilter />
 
       {filteredProducts
         ? filteredProducts.map((fp) => {
             return (
+              <div>
               <Link to={`/ProductDetails/${fp.id}`}>
                 <div>{fp.name}</div>
               </Link>
+              <button onClick={() => addToCart(fp)}>Add to Cart</button>
+              </div>
             );
           })
         : productData.map((p) => {

@@ -6,10 +6,10 @@ import ProductContext from "../context/productContext";
 
 const ProductDetails = () => {
   const {id} = useParams()
-  const productData = useContext(ProductContext)
+  const {productData} = useContext(ProductContext)
 
   const matchedProduct = productData.filter(product => product.id == id)
-  console.log(matchedProduct);
+  
   
 
   return (
@@ -18,7 +18,10 @@ const ProductDetails = () => {
       <div>Product Details</div>
 
       {matchedProduct.map((p)=> {
-        return <div>{p.name}</div>
+        return <div>
+        {p.name}
+         <button> Add to Cart</button>
+        </div>
       })}     
       
       

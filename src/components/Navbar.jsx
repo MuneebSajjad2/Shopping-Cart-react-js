@@ -1,14 +1,17 @@
-import React from 'react'
+import React from "react";
+import {Link} from 'react-router-dom'
 
 const Navbar = () => {
   return (
     <>
-    <div>
+      <div>
         Shopping Cart Nav Bar
-        </div>
-      
+        <Link to={"/cart"}>
+          <button>Cart</button>{" "}
+        </Link>
+      </div>
     </>
-  )
-}
+  );
+};
 
-export default Navbar
+export default Navbar;
