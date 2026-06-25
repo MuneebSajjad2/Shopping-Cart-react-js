@@ -11,11 +11,11 @@ import ConfirmOrder from "./pages/ConfirmOrder";
 const App = () => {
   return (
     <>
-      <ProductState>
+      <ProductState >
         <Router>
           <Navbar />
 
-          <Routes>
+          <Routes >
             <Route path="/" element={<ProductList />} />
             <Route path="/ProductDetails/:id" element={<ProductDetails />} />
             <Route path="/cart" element={<Cart />} />
